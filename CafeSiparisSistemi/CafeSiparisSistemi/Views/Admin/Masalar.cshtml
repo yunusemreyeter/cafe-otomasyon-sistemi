@@ -1,0 +1,73 @@
+﻿@model IEnumerable<CafeSiparisSistemi.Models.Masa>
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h3>🪑 Masa Listesi ve QR Kodlar</h3>
+            <table class="table table-bordered table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Masa Adı</th>
+                        <th>Durum</th>
+                        <th class="text-center">QR Kod (Çıktı Al)</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var masa in Model)
+                    {
+                        <tr>
+                            <td>@masa.Id</td>
+                            <td>@masa.MasaNo</td>
+                            <td>
+                                @if (masa.DoluMu)
+                                {
+                                    <span class="badge bg-danger">Dolu</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge bg-success">Boş</span>
+                                }
+                            </td>
+                            <td class="text-center bg-white">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=@masa.Id" alt="Masa @masa.Id QR" />
+                                <br />
+                                <small class="text-muted">Masa ID: @masa.Id</small>
+                            </td>
+                            <td>
+                                <a href="/Admin/MasaSil/@masa.Id" class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Silmek istediğine emin misin?');">Sil</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow sticky-top" style="top: 20px;">
+                <div class="card-header bg-warning text-dark">
+                    <h5>+ Yeni Masa Ekle</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="MasaEkle" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Masa Adı / No</label>
+                            <input type="text" name="masaNo" class="form-control" placeholder="Örn: Bahçe-3" required />
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100">Ekle</button>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <a href="/Admin" class="btn btn-outline-secondary w-100">Ürünlere Dön</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

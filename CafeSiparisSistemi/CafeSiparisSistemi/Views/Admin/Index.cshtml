@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CafeSiparisSistemi.Models.Urun>
+
+@{
+    Layout = "_Layout"; 
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>📦 Ürün Yönetimi</h2>
+        <a href="/Admin/UrunEkle" class="btn btn-primary">+ Yeni Ürün Ekle</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Ürün Adı</th>
+                <th>Fiyat</th>
+                <th>Kategori</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var urun in Model)
+            {
+                <tr>
+                    <td>@urun.Id</td>
+                    <td>@urun.Ad</td>
+                    <td>@urun.Fiyat ₺</td>
+                    <td>@urun.Kategori?.Ad</td>
+                    <td>
+                        <a href="/Admin/UrunSil/@urun.Id" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?');">
+                            Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

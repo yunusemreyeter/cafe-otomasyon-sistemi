@@ -1,0 +1,45 @@
+﻿@model IEnumerable<CafeSiparisSistemi.Models.KasaMasaViewModel>
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">💰 Kasa ve Hesap Yönetimi</h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow text-center @(item.DoluMu ? "border-danger" : "border-success")">
+
+                    <div class="card-header @(item.DoluMu ? "bg-danger text-white" : "bg-success text-white")">
+                        <h4 class="m-0">@item.MasaNo</h4>
+                    </div>
+
+                    <div class="card-body">
+                        @if (item.DoluMu)
+                        {
+                            <h3 class="text-danger fw-bold">@item.ToplamTutar ₺</h3>
+                            <p class="text-muted">Ödenmemiş Hesap</p>
+
+                            <form asp-action="OdemeAl" method="post">
+                                <input type="hidden" name="masaId" value="@item.MasaId" />
+                                <button type="submit" class="btn btn-outline-danger w-100 py-2"
+                                        onclick="return confirm('@item.MasaNo için ödeme alınıp masa kapatılsın mı?');">
+                                    💸 Ödemeyi Al ve Kapat
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <h3 class="text-success">--</h3>
+                            <p class="text-muted">Masa Boş</p>
+                            <button class="btn btn-light w-100" disabled>İşlem Yok</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
